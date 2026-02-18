@@ -1,0 +1,24 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": [
+    "visioncamerafacedetector"
+  ],
+  "ios": {
+    "iosModuleName": "VisionCameraFaceDetector"
+  },
+  "android": {
+    "androidNamespace": [
+      "visioncamerafacedetector"
+    ],
+    "androidCxxLibName": "VisionCameraFaceDetector"
+  },
+  "autolinking": {
+    "VisionCameraFaceDetector": {
+      "swift": "HybridVisionCameraFaceDetector",
+      "kotlin": "HybridVisionCameraFaceDetector"
+    }
+  },
+  "ignorePaths": [
+    "**/node_modules"
+  ]
+}
