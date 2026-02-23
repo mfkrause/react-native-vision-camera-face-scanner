@@ -1,0 +1,103 @@
+{
+  "name": "react-native-vision-camera-face-detector",
+  "version": "0.0.0",
+  "description": "Face Detection Frame Processor for Vision Camera v5",
+  "private": true,
+  "main": "./build/module/index.js",
+  "types": "./build/typescript/src/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.tsx",
+      "types": "./build/typescript/src/index.d.ts",
+      "default": "./build/module/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "build",
+    "android",
+    "ios",
+    "cpp",
+    "nitrogen",
+    "nitro.json",
+    "*.podspec",
+    "react-native.config.js",
+    "!ios/build",
+    "!android/build",
+    "!android/gradle",
+    "!android/gradlew",
+    "!android/gradlew.bat",
+    "!android/local.properties",
+    "!**/__tests__",
+    "!**/__fixtures__",
+    "!**/__mocks__",
+    "!**/.*"
+  ],
+  "scripts": {
+    "clean": "del-cli build",
+    "prepare": "bob build",
+    "nitrogen": "nitrogen",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"**/*.{js,ts,tsx}\""
+  },
+  "keywords": [
+    "react-native",
+    "ios",
+    "android"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kuatsu/react-native-vision-camera-face-detector.git"
+  },
+  "author": "Kuatsu App Agency <hello@kuatsu.de> (https://github.com/kuatsu)",
+  "bugs": {
+    "url": "https://github.com/kuatsu/react-native-vision-camera-face-detector/issues"
+  },
+  "homepage": "https://github.com/kuatsu/react-native-vision-camera-face-detector#readme",
+  "devDependencies": {
+    "@react-native/babel-preset": "0.83.0",
+    "@types/react": "^19.1.12",
+    "del-cli": "^6.0.0",
+    "nitrogen": "^0.33.9",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-builder-bob": "^0.40.18",
+    "react-native-nitro-modules": "^0.33.9"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*",
+    "react-native-nitro-modules": "^0.33.9"
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "build",
+    "targets": [
+      [
+        "custom",
+        {
+          "script": "nitrogen",
+          "clean": "nitrogen/"
+        }
+      ],
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  },
+  "create-react-native-library": {
+    "type": "nitro-module",
+    "languages": "kotlin-swift",
+    "version": "0.57.2"
+  }
+}

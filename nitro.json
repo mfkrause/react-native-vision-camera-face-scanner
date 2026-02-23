@@ -1,0 +1,17 @@
+{
+  "cxxNamespace": ["visioncamerafacedetector"],
+  "ios": {
+    "iosModuleName": "VisionCameraFaceDetector"
+  },
+  "android": {
+    "androidNamespace": ["visioncamerafacedetector"],
+    "androidCxxLibName": "visioncamerafacedetector"
+  },
+  "autolinking": {
+    "VisionCameraFaceDetector": {
+      "swift": "VisionCameraFaceDetector",
+      "kotlin": "VisionCameraFaceDetector"
+    }
+  },
+  "ignorePaths": ["node_modules"]
+}
