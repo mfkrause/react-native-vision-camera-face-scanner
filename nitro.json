@@ -8,9 +8,9 @@
     "androidCxxLibName": "visioncamerafacedetector"
   },
   "autolinking": {
-    "VisionCameraFaceDetector": {
-      "swift": "VisionCameraFaceDetector",
-      "kotlin": "VisionCameraFaceDetector"
+    "FaceDetectorFactory": {
+      "swift": "HybridFaceDetectorFactory",
+      "kotlin": "HybridFaceDetectorFactory"
     }
   },
   "ignorePaths": ["node_modules"]

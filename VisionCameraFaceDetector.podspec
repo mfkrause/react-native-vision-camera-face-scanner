@@ -19,6 +19,8 @@ Pod::Spec.new do |s|
     "cpp/**/*.{hpp,cpp}",
   ]
 
+  s.dependency 'GoogleMLKit/FaceDetection', '~> 8.0.0'
+  s.dependency 'VisionCamera'
   s.dependency 'React-jsi'
   s.dependency 'React-callinvoker'
 
