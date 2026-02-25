@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { LogBox, StyleSheet } from 'react-native';
-import { useCameraDevice, useCameraFormat, useCameraPermission } from 'react-native-vision-camera';
+import { Templates, useCameraDevice, useCameraFormat, useCameraPermission } from 'react-native-vision-camera';
 import { SkiaCamera, SkiaOnFrameState } from 'react-native-vision-camera-skia';
 import { useFaceDetector } from 'react-native-vision-camera-face-detector';
 import { FillType, PaintStyle, Skia } from '@shopify/react-native-skia';
@@ -26,17 +26,18 @@ if (__DEV__) {
   console.error = withoutIgnored(console.error);
 }
 
-const FPS = 10;
+const FPS = 60;
 
 const paint = Skia.Paint();
 paint.setColor(Skia.Color('#FF0000'));
 
 export default function App() {
   const device = useCameraDevice('front');
-  const format = useCameraFormat(device, [{ fps: FPS }, { videoResolution: { width: 720, height: 720 } }]);
+  const format = useCameraFormat(device, Templates.Video60Fps);
   const permission = useCameraPermission();
   const faceDetector = useFaceDetector({
     contourMode: 'all',
+    inputResolution: 720,
   });
 
   useEffect(() => {
@@ -50,6 +51,7 @@ export default function App() {
     const faces = faceDetector.detectFaces(frame);
 
     canvas.drawImage(frameTexture, 0, 0);
+    console.log(`Detected ${faces.length} faces!`);
     for (const face of faces) {
       const { contours, bounds } = face;
 
@@ -104,7 +106,7 @@ export default function App() {
     <SkiaCamera
       style={styles.container}
       isActive
-      fps={{ min: 1, max: FPS }}
+      fps={{ min: Math.min(format?.maxFps ?? Infinity, FPS), max: Math.min(format?.maxFps ?? Infinity, FPS) }}
       device={device}
       format={format}
       onFrame={onFrame}

@@ -3,9 +3,11 @@ import NitroModules
 
 class HybridDetectedFace: HybridDetectedFaceSpec {
   private let face: Face
+  private let coordinateScale: CGFloat
 
-  init(face: Face) {
+  init(face: Face, coordinateScale: CGFloat = 1.0) {
     self.face = face
+    self.coordinateScale = coordinateScale
     super.init()
   }
 
@@ -13,11 +15,12 @@ class HybridDetectedFace: HybridDetectedFaceSpec {
 
   var bounds: Rect {
     let frame = face.frame
+    let s = Double(coordinateScale)
     return Rect(
-      x: frame.origin.x,
-      y: frame.origin.y,
-      width: frame.size.width,
-      height: frame.size.height
+      x: frame.origin.x * s,
+      y: frame.origin.y * s,
+      width: frame.size.width * s,
+      height: frame.size.height * s
     )
   }
 
@@ -56,13 +59,13 @@ class HybridDetectedFace: HybridDetectedFaceSpec {
 
   var contours: (any HybridFaceContoursSpec)? {
     guard face.contour(ofType: .face) != nil else { return nil }
-    return HybridFaceContours(face: face)
+    return HybridFaceContours(face: face, coordinateScale: coordinateScale)
   }
 
   // MARK: - Landmarks
 
   var landmarks: (any HybridFaceLandmarksSpec)? {
     guard face.landmark(ofType: .noseBase) != nil else { return nil }
-    return HybridFaceLandmarks(face: face)
+    return HybridFaceLandmarks(face: face, coordinateScale: coordinateScale)
   }
 }

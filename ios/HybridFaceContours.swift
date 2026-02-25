@@ -3,9 +3,11 @@ import NitroModules
 
 class HybridFaceContours: HybridFaceContoursSpec {
   private let mlFace: Face
+  private let coordinateScale: CGFloat
 
-  init(face: Face) {
+  init(face: Face, coordinateScale: CGFloat = 1.0) {
     self.mlFace = face
+    self.coordinateScale = coordinateScale
     super.init()
   }
 
@@ -27,6 +29,7 @@ class HybridFaceContours: HybridFaceContoursSpec {
 
   private func contourPoints(ofType type: FaceContourType) -> [Point] {
     guard let contour = mlFace.contour(ofType: type) else { return [] }
-    return contour.points.map { Point(x: Double($0.x), y: Double($0.y)) }
+    let s = Double(coordinateScale)
+    return contour.points.map { Point(x: Double($0.x) * s, y: Double($0.y) * s) }
   }
 }

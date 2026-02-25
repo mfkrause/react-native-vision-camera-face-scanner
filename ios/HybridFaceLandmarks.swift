@@ -3,9 +3,11 @@ import NitroModules
 
 class HybridFaceLandmarks: HybridFaceLandmarksSpec {
   private let face: Face
+  private let coordinateScale: CGFloat
 
-  init(face: Face) {
+  init(face: Face, coordinateScale: CGFloat = 1.0) {
     self.face = face
+    self.coordinateScale = coordinateScale
     super.init()
   }
 
@@ -22,6 +24,7 @@ class HybridFaceLandmarks: HybridFaceLandmarksSpec {
 
   private func landmarkPoint(ofType type: FaceLandmarkType) -> Point? {
     guard let landmark = face.landmark(ofType: type) else { return nil }
-    return Point(x: Double(landmark.position.x), y: Double(landmark.position.y))
+    let s = Double(coordinateScale)
+    return Point(x: Double(landmark.position.x) * s, y: Double(landmark.position.y) * s)
   }
 }

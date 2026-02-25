@@ -21,6 +21,7 @@ const defaults: FullFaceDetectorOptions = {
   landmarkMode: 'none',
   minFaceSize: 0.15,
   trackingEnabled: false,
+  inputResolution: 0,
 };
 
 const factory = NitroModules.createHybridObject<FaceDetectorFactory>('FaceDetectorFactory');
@@ -40,6 +41,7 @@ export function useFaceDetector(options?: FaceDetectorOptions): FaceDetector {
       resolved.landmarkMode,
       resolved.minFaceSize,
       resolved.trackingEnabled,
+      resolved.inputResolution,
     ]
   );
 }
