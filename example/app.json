@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "react-native-vision-camera-face-detector-example",
+    "slug": "react-native-vision-camera-face-detector-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "de.kuatsu.reactivevisioncamerafacedetectorexample",
+      "appleTeamId": "HJ544P3S3Z",
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app uses the camera to detect faces."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "package": "de.kuatsu.reactivevisioncamerafacedetectorexample"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "72115840-aa06-470c-9fac-51ce85bffbd4"
+      }
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "16.0"
+          }
+        }
+      ]
+    ]
+  }
+}
