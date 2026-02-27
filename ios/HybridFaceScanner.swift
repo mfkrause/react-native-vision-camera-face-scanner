@@ -4,13 +4,13 @@ import MLKitVision
 import NitroModules
 import VisionCamera
 
-class HybridFaceDetector: HybridFaceDetectorSpec {
+class HybridFaceScanner: HybridFaceScannerSpec {
   private let faceDetector: FaceDetector
   private let inputResolution: Int
   private lazy var ciContext = CIContext(options: [.useSoftwareRenderer: false])
 
-  init(options: FaceDetectorOptions) {
-    let mlKitOptions = FaceDetectorOptions.toMLKitOptions(options)
+  init(options: FaceScannerOptions) {
+    let mlKitOptions = FaceScannerOptions.toMLKitOptions(options)
     self.faceDetector = FaceDetector.faceDetector(options: mlKitOptions)
     self.inputResolution = Int(options.inputResolution)
     super.init()
@@ -37,8 +37,8 @@ class HybridFaceDetector: HybridFaceDetectorSpec {
   /// to original frame dimensions, or nil if no resize is needed.
   private func resizedMLImage(from frame: any HybridFrameSpec) -> (MLImage, CGFloat)? {
     guard let nativeFrame = frame as? any NativeFrame,
-          let sampleBuffer = nativeFrame.sampleBuffer,
-          let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer)
+      let sampleBuffer = nativeFrame.sampleBuffer,
+      let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer)
     else {
       return nil
     }
@@ -90,7 +90,7 @@ class HybridFaceDetector: HybridFaceDetectorSpec {
       sampleBufferOut: &resizedSampleBuffer
     )
     guard let resizedSampleBuffer,
-          let mlImage = MLImage(sampleBuffer: resizedSampleBuffer)
+      let mlImage = MLImage(sampleBuffer: resizedSampleBuffer)
     else {
       return nil
     }
@@ -101,11 +101,11 @@ class HybridFaceDetector: HybridFaceDetectorSpec {
   }
 }
 
-extension FaceDetectorOptions {
-  fileprivate static func toMLKitOptions(_ options: FaceDetectorOptions)
-    -> MLKitFaceDetection.FaceDetectorOptions
+extension FaceScannerOptions {
+  fileprivate static func toMLKitOptions(_ options: FaceScannerOptions)
+    -> MLKitFaceDetection.FaceScannerOptions
   {
-    let mlOptions = MLKitFaceDetection.FaceDetectorOptions()
+    let mlOptions = MLKitFaceDetection.FaceScannerOptions()
 
     switch options.performanceMode {
     case .fast:

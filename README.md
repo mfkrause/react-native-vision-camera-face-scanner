@@ -1,4 +1,4 @@
-# react-native-vision-camera-face-detector
+# react-native-vision-camera-face-scanner
 
 Face Detection Frame Processor for Vision Camera v5
 
@@ -6,7 +6,7 @@ Face Detection Frame Processor for Vision Camera v5
 
 
 ```sh
-npm install react-native-vision-camera-face-detector react-native-nitro-modules
+npm install react-native-vision-camera-face-scanner react-native-nitro-modules
 
 > `react-native-nitro-modules` is required as this library relies on [Nitro Modules](https://nitro.margelo.com/).
 ```
@@ -16,7 +16,7 @@ npm install react-native-vision-camera-face-detector react-native-nitro-modules
 
 
 ```js
-import { multiply } from 'react-native-vision-camera-face-detector';
+import { multiply } from 'react-native-vision-camera-face-scanner';
 
 // ...
 

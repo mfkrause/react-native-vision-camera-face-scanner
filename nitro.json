@@ -1,16 +1,16 @@
 {
-  "cxxNamespace": ["visioncamerafacedetector"],
+  "cxxNamespace": ["visioncamerafacescanner"],
   "ios": {
-    "iosModuleName": "VisionCameraFaceDetector"
+    "iosModuleName": "VisionCameraFaceScanner"
   },
   "android": {
-    "androidNamespace": ["visioncamerafacedetector"],
-    "androidCxxLibName": "visioncamerafacedetector"
+    "androidNamespace": ["visioncamerafacescanner"],
+    "androidCxxLibName": "visioncamerafacescanner"
   },
   "autolinking": {
-    "FaceDetectorFactory": {
-      "swift": "HybridFaceDetectorFactory",
-      "kotlin": "HybridFaceDetectorFactory"
+    "FaceScannerFactory": {
+      "swift": "HybridFaceScannerFactory",
+      "kotlin": "HybridFaceScannerFactory"
     }
   },
   "ignorePaths": ["node_modules"]

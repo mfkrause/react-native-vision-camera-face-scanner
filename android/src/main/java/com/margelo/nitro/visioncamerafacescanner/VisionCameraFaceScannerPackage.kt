@@ -1,11 +1,11 @@
-package com.margelo.nitro.visioncamerafacedetector
+package com.margelo.nitro.visioncamerafacescanner
 
 import com.facebook.react.BaseReactPackage
 import com.facebook.react.bridge.NativeModule
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.module.model.ReactModuleInfoProvider
 
-class VisionCameraFaceDetectorPackage : BaseReactPackage() {
+class VisionCameraFaceScannerPackage : BaseReactPackage() {
     override fun getModule(name: String, reactContext: ReactApplicationContext): NativeModule? {
         return null
     }
@@ -16,7 +16,7 @@ class VisionCameraFaceDetectorPackage : BaseReactPackage() {
 
     companion object {
         init {
-            System.loadLibrary("visioncamerafacedetector")
+            System.loadLibrary("visioncamerafacescanner")
         }
     }
 }

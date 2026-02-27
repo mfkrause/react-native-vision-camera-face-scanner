@@ -1,9 +1,9 @@
-package com.margelo.nitro.visioncamerafacedetector
-  
+package com.margelo.nitro.visioncamerafacescanner
+
 import com.facebook.proguard.annotations.DoNotStrip
 
 @DoNotStrip
-class VisionCameraFaceDetector : HybridVisionCameraFaceDetectorSpec() {
+class VisionCameraFaceScanner : HybridVisionCameraFaceScannerSpec() {
   override fun multiply(a: Double, b: Double): Double {
     return a * b
   }

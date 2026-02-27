@@ -1,5 +1,5 @@
 {
-  "name": "react-native-vision-camera-face-detector",
+  "name": "react-native-vision-camera-face-scanner",
   "version": "0.0.0",
   "description": "Face Detection Frame Processor for Vision Camera v5",
   "private": true,
@@ -48,13 +48,13 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kuatsu/react-native-vision-camera-face-detector.git"
+    "url": "git+https://github.com/kuatsu/react-native-vision-camera-face-scanner.git"
   },
   "author": "Kuatsu App Agency <hello@kuatsu.de> (https://github.com/kuatsu)",
   "bugs": {
-    "url": "https://github.com/kuatsu/react-native-vision-camera-face-detector/issues"
+    "url": "https://github.com/kuatsu/react-native-vision-camera-face-scanner/issues"
   },
-  "homepage": "https://github.com/kuatsu/react-native-vision-camera-face-detector#readme",
+  "homepage": "https://github.com/kuatsu/react-native-vision-camera-face-scanner#readme",
   "devDependencies": {
     "@react-native/babel-preset": "0.83.0",
     "@types/react": "^19.1.12",

@@ -1,8 +1,8 @@
 import type { HybridObject } from 'react-native-nitro-modules';
 import type { FaceDetector } from './FaceDetector.nitro';
-import type { PerformanceMode, ContourMode, ClassificationMode, LandmarkMode } from './FaceDetectorOptions';
+import type { PerformanceMode, ContourMode, ClassificationMode, LandmarkMode } from './FaceScannerOptions';
 
-export interface FaceDetectorOptions {
+export interface FaceScannerOptions {
   performanceMode: PerformanceMode;
   contourMode: ContourMode;
   classificationMode: ClassificationMode;
@@ -18,6 +18,6 @@ export interface FaceDetectorOptions {
   inputResolution: number;
 }
 
-export interface FaceDetectorFactory extends HybridObject<{ ios: 'swift'; android: 'kotlin' }> {
-  createFaceDetector(options: FaceDetectorOptions): FaceDetector;
+export interface FaceScannerFactory extends HybridObject<{ ios: 'swift'; android: 'kotlin' }> {
+  createFaceDetector(options: FaceScannerOptions): FaceDetector;
 }

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { LogBox, StyleSheet } from 'react-native';
 import { Templates, useCameraDevice, useCameraFormat, useCameraPermission } from 'react-native-vision-camera';
 import { SkiaCamera, SkiaOnFrameState } from 'react-native-vision-camera-skia';
-import { useFaceDetector } from 'react-native-vision-camera-face-detector';
+import { useFaceScanner } from 'react-native-vision-camera-face-scanner';
 import { FillType, PaintStyle, Skia } from '@shopify/react-native-skia';
 
 const IGNORED_LOGS = ['Frame Dropped! Reason: frame-was-late'];
@@ -35,7 +35,7 @@ export default function App() {
   const device = useCameraDevice('front');
   const format = useCameraFormat(device, Templates.Video60Fps);
   const permission = useCameraPermission();
-  const faceDetector = useFaceDetector({
+  const faceDetector = useFaceScanner({
     contourMode: 'all',
     inputResolution: 720,
   });

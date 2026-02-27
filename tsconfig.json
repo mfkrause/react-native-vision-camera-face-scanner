@@ -3,7 +3,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "react-native-vision-camera-face-detector": ["./src/index"]
+      "react-native-vision-camera-face-scanner": ["./src/index"]
     },
   }
 }
