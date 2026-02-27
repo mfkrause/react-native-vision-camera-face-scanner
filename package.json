@@ -2,15 +2,19 @@
   "name": "react-native-vision-camera-face-scanner",
   "version": "0.0.0",
   "description": "Face Detection Frame Processor for Vision Camera v5",
-  "main": "./build/module/index.js",
-  "types": "./build/typescript/src/index.d.ts",
-  "exports": {
-    ".": {
-      "source": "./src/index.tsx",
-      "types": "./build/typescript/src/index.d.ts",
-      "default": "./build/module/index.js"
-    },
-    "./package.json": "./package.json"
+  "keywords": [
+    "android",
+    "ios",
+    "react-native"
+  ],
+  "homepage": "https://github.com/mfkrause/react-native-vision-camera-face-scanner#readme",
+  "bugs": {
+    "url": "https://github.com/mfkrause/react-native-vision-camera-face-scanner/issues"
+  },
+  "author": "Maximilian Krause <max@kuatsu.de> (https://github.com/mfkrause)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mfkrause/react-native-vision-camera-face-scanner.git"
   },
   "files": [
     "src",
@@ -33,29 +37,24 @@
     "!**/__mocks__",
     "!**/.*"
   ],
+  "main": "./build/module/index.js",
+  "types": "./build/typescript/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./build/typescript/src/index.d.ts",
+      "source": "./src/index.tsx",
+      "default": "./build/module/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "clean": "del-cli build",
     "prepare": "bob build",
     "nitrogen": "nitrogen",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
-    "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "format": "oxfmt"
   },
-  "keywords": [
-    "react-native",
-    "ios",
-    "android"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mfkrause/react-native-vision-camera-face-scanner.git"
-  },
-  "author": "Maximilian Krause <max@kuatsu.de> (https://github.com/mfkrause)",
-  "bugs": {
-    "url": "https://github.com/mfkrause/react-native-vision-camera-face-scanner/issues"
-  },
-  "homepage": "https://github.com/mfkrause/react-native-vision-camera-face-scanner#readme",
   "devDependencies": {
     "@react-native/babel-preset": "0.83.0",
     "@types/react": "^19.1.12",
@@ -75,6 +74,11 @@
     "react-native": "*",
     "react-native-nitro-modules": "^0.33.9",
     "react-native-vision-camera": "^5.0.0-beta.1"
+  },
+  "create-react-native-library": {
+    "type": "nitro-module",
+    "languages": "kotlin-swift",
+    "version": "0.57.2"
   },
   "react-native-builder-bob": {
     "source": "src",
@@ -100,10 +104,5 @@
         }
       ]
     ]
-  },
-  "create-react-native-library": {
-    "type": "nitro-module",
-    "languages": "kotlin-swift",
-    "version": "0.57.2"
   }
 }

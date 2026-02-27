@@ -4,7 +4,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "react-native-vision-camera-face-scanner": ["./src/index"],
+      "react-native-vision-camera-face-scanner": ["./src/index"]
     },
     "declaration": false,
     "declarationMap": false,
@@ -20,7 +20,7 @@
     "target": "ES2022",
     "jsx": "react-jsx",
     "module": "ESNext",
-    "moduleResolution": "Bundler",
+    "moduleResolution": "Bundler"
   },
-  "exclude": ["spec", "**/*.spec.ts", "**/*.test.ts", "node_modules"],
+  "exclude": ["spec", "**/*.spec.ts", "**/*.test.ts", "node_modules"]
 }
