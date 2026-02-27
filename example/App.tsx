@@ -1,35 +1,15 @@
 import { useEffect } from 'react';
-import { LogBox, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { Templates, useCameraDevice, useCameraFormat, useCameraPermission } from 'react-native-vision-camera';
 import { SkiaCamera, SkiaOnFrameState } from 'react-native-vision-camera-skia';
 import { useFaceScanner } from 'react-native-vision-camera-face-scanner';
 import { FillType, PaintStyle, Skia } from '@shopify/react-native-skia';
 
-const IGNORED_LOGS = ['Frame Dropped! Reason: frame-was-late'];
-
-LogBox.ignoreLogs(IGNORED_LOGS);
-
-if (__DEV__) {
-  const withoutIgnored =
-    (logger: typeof console.log) =>
-    (...args: Parameters<typeof console.log>) => {
-      const output = args.join(' ');
-
-      if (!IGNORED_LOGS.some((log) => output.includes(log))) {
-        logger(...args);
-      }
-    };
-
-  console.log = withoutIgnored(console.log);
-  console.info = withoutIgnored(console.info);
-  console.warn = withoutIgnored(console.warn);
-  console.error = withoutIgnored(console.error);
-}
-
 const FPS = 60;
 
 const paint = Skia.Paint();
 paint.setColor(Skia.Color('#FF0000'));
+paint.setStrokeWidth(5);
 
 export default function App() {
   const device = useCameraDevice('front');
@@ -58,7 +38,6 @@ export default function App() {
       const path = Skia.Path.Make();
 
       paint.setStyle(PaintStyle.Stroke);
-      paint.setStrokeWidth(3);
       path.addRect({
         x: bounds.x,
         y: bounds.y,
@@ -120,6 +99,6 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '000',
+    backgroundColor: '#000',
   },
 });
