@@ -1,5 +1,5 @@
 import type { HybridObject } from 'react-native-nitro-modules';
-import type { FaceDetector } from './FaceDetector.nitro';
+import type { FaceScanner } from './FaceScanner.nitro';
 import type { PerformanceMode, ContourMode, ClassificationMode, LandmarkMode } from './FaceScannerOptions';
 
 export interface FaceScannerOptions {
@@ -19,5 +19,5 @@ export interface FaceScannerOptions {
 }
 
 export interface FaceScannerFactory extends HybridObject<{ ios: 'swift'; android: 'kotlin' }> {
-  createFaceDetector(options: FaceScannerOptions): FaceDetector;
+  createFaceScanner(options: FaceScannerOptions): FaceScanner;
 }

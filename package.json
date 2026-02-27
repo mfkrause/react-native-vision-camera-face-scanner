@@ -2,7 +2,6 @@
   "name": "react-native-vision-camera-face-scanner",
   "version": "0.0.0",
   "description": "Face Detection Frame Processor for Vision Camera v5",
-  "private": true,
   "main": "./build/module/index.js",
   "types": "./build/typescript/src/index.d.ts",
   "exports": {
@@ -39,7 +38,9 @@
     "prepare": "bob build",
     "nitrogen": "nitrogen",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint \"**/*.{js,ts,tsx}\""
+    "lint": "oxlint",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
   },
   "keywords": [
     "react-native",
@@ -48,23 +49,26 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kuatsu/react-native-vision-camera-face-scanner.git"
+    "url": "git+https://github.com/mfkrause/react-native-vision-camera-face-scanner.git"
   },
-  "author": "Kuatsu App Agency <hello@kuatsu.de> (https://github.com/kuatsu)",
+  "author": "Maximilian Krause <max@kuatsu.de> (https://github.com/mfkrause)",
   "bugs": {
-    "url": "https://github.com/kuatsu/react-native-vision-camera-face-scanner/issues"
+    "url": "https://github.com/mfkrause/react-native-vision-camera-face-scanner/issues"
   },
-  "homepage": "https://github.com/kuatsu/react-native-vision-camera-face-scanner#readme",
+  "homepage": "https://github.com/mfkrause/react-native-vision-camera-face-scanner#readme",
   "devDependencies": {
     "@react-native/babel-preset": "0.83.0",
     "@types/react": "^19.1.12",
     "del-cli": "^6.0.0",
     "nitrogen": "^0.33.9",
+    "oxfmt": "^0.35.0",
+    "oxlint": "^1.50.0",
     "react": "19.2.0",
     "react-native": "0.83.2",
     "react-native-builder-bob": "^0.40.18",
     "react-native-nitro-modules": "^0.33.9",
-    "react-native-vision-camera": "^5.0.0-beta.3"
+    "react-native-vision-camera": "^5.0.0-beta.3",
+    "typescript": "^5.9.3"
   },
   "peerDependencies": {
     "react": "*",

@@ -1,0 +1,9 @@
+packages:
+  - .
+  - example
+
+nodeLinker: hoisted
+
+onlyBuiltDependencies:
+  - '@shopify/react-native-skia'
+  - react-native-vision-camera

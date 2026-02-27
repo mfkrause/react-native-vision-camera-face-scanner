@@ -4,9 +4,9 @@ import type {
   FaceScannerFactory,
   FaceScannerOptions as FullFaceScannerOptions,
 } from './specs/FaceScannerFactory.nitro';
-import type { FaceDetector } from './specs/FaceDetector.nitro';
+import type { FaceScanner } from './specs/FaceScanner.nitro';
 
-export type { FaceDetector } from './specs/FaceDetector.nitro';
+export type { FaceScanner } from './specs/FaceScanner.nitro';
 export type { DetectedFace, Point, Rect } from './specs/DetectedFace.nitro';
 export type { FaceContours } from './specs/FaceContours.nitro';
 export type { FaceLandmarks } from './specs/FaceLandmarks.nitro';
@@ -26,14 +26,14 @@ const defaults: FullFaceScannerOptions = {
 
 const factory = NitroModules.createHybridObject<FaceScannerFactory>('FaceScannerFactory');
 
-export function createFaceDetector(options?: FaceScannerOptions): FaceDetector {
-  return factory.createFaceDetector({ ...defaults, ...options });
+export function createFaceScanner(options?: FaceScannerOptions): FaceScanner {
+  return factory.createFaceScanner({ ...defaults, ...options });
 }
 
-export function useFaceScanner(options?: FaceScannerOptions): FaceDetector {
+export function useFaceScanner(options?: FaceScannerOptions): FaceScanner {
   const resolved = { ...defaults, ...options };
   return useMemo(
-    () => factory.createFaceDetector(resolved),
+    () => factory.createFaceScanner(resolved),
     [
       resolved.performanceMode,
       resolved.contourMode,

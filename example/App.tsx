@@ -1,11 +1,16 @@
-import { useEffect } from 'react';
-import { LogBox, StyleSheet } from 'react-native';
-import { Templates, useCameraDevice, useCameraFormat, useCameraPermission } from 'react-native-vision-camera';
-import { SkiaCamera, SkiaOnFrameState } from 'react-native-vision-camera-skia';
-import { useFaceScanner } from 'react-native-vision-camera-face-scanner';
-import { FillType, PaintStyle, Skia } from '@shopify/react-native-skia';
+import { useEffect } from "react";
+import { LogBox, StyleSheet } from "react-native";
+import {
+  Templates,
+  useCameraDevice,
+  useCameraFormat,
+  useCameraPermission,
+} from "react-native-vision-camera";
+import { SkiaCamera, SkiaOnFrameState } from "react-native-vision-camera-skia";
+import { useFaceScanner } from "react-native-vision-camera-face-scanner";
+import { FillType, PaintStyle, Skia } from "@shopify/react-native-skia";
 
-const IGNORED_LOGS = ['Frame Dropped! Reason: frame-was-late'];
+const IGNORED_LOGS = ["Frame Dropped! Reason: frame-was-late"];
 
 LogBox.ignoreLogs(IGNORED_LOGS);
 
@@ -13,7 +18,7 @@ if (__DEV__) {
   const withoutIgnored =
     (logger: typeof console.log) =>
     (...args: Parameters<typeof console.log>) => {
-      const output = args.join(' ');
+      const output = args.join(" ");
 
       if (!IGNORED_LOGS.some((log) => output.includes(log))) {
         logger(...args);
@@ -29,14 +34,14 @@ if (__DEV__) {
 const FPS = 60;
 
 const paint = Skia.Paint();
-paint.setColor(Skia.Color('#FF0000'));
+paint.setColor(Skia.Color("#FF0000"));
 
 export default function App() {
-  const device = useCameraDevice('front');
+  const device = useCameraDevice("front");
   const format = useCameraFormat(device, Templates.Video60Fps);
   const permission = useCameraPermission();
-  const faceDetector = useFaceScanner({
-    contourMode: 'all',
+  const faceScanner = useFaceScanner({
+    contourMode: "all",
     inputResolution: 720,
   });
 
@@ -47,8 +52,8 @@ export default function App() {
   }, [permission]);
 
   const onFrame = ({ canvas, frame, frameTexture }: SkiaOnFrameState) => {
-    'worklet';
-    const faces = faceDetector.detectFaces(frame);
+    "worklet";
+    const faces = faceScanner.detectFaces(frame);
 
     canvas.drawImage(frameTexture, 0, 0);
     console.log(`Detected ${faces.length} faces!`);
@@ -106,7 +111,10 @@ export default function App() {
     <SkiaCamera
       style={styles.container}
       isActive
-      fps={{ min: Math.min(format?.maxFps ?? Infinity, FPS), max: Math.min(format?.maxFps ?? Infinity, FPS) }}
+      fps={{
+        min: Math.min(format?.maxFps ?? Infinity, FPS),
+        max: Math.min(format?.maxFps ?? Infinity, FPS),
+      }}
       device={device}
       format={format}
       onFrame={onFrame}
@@ -117,6 +125,6 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '000',
+    backgroundColor: "000",
   },
 });
