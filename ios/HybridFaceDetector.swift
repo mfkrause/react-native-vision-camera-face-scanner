@@ -1,17 +1,12 @@
 import CoreImage
-import CoreMotion
 import MLKitFaceDetection
 import MLKitVision
 import NitroModules
-import UIKit
 import VisionCamera
 
 class HybridFaceDetector: HybridFaceDetectorSpec {
   private let faceDetector: FaceDetector
   private let inputResolution: Int
-  private let motionManager = CMMotionManager()
-  private let motionQueue = OperationQueue()
-  private var deviceOrientation: UIDeviceOrientation = .portrait
   private lazy var ciContext = CIContext(options: [.useSoftwareRenderer: false])
 
   init(options: FaceDetectorOptions) {
@@ -19,59 +14,6 @@ class HybridFaceDetector: HybridFaceDetectorSpec {
     self.faceDetector = FaceDetector.faceDetector(options: mlKitOptions)
     self.inputResolution = Int(options.inputResolution)
     super.init()
-    startDeviceOrientationUpdates()
-  }
-
-  deinit {
-    motionManager.stopAccelerometerUpdates()
-  }
-
-  private func startDeviceOrientationUpdates() {
-    guard motionManager.isAccelerometerAvailable else { return }
-    motionManager.accelerometerUpdateInterval = 0.2
-    motionManager.startAccelerometerUpdates(to: motionQueue) { [weak self] data, _ in
-      guard let self, let data else { return }
-      if let orientation = Self.deviceOrientation(from: data) {
-        self.deviceOrientation = orientation
-      }
-    }
-  }
-
-  private static func deviceOrientation(from data: CMAccelerometerData) -> UIDeviceOrientation? {
-    let acceleration = data.acceleration
-    let xMagnitude = acceleration.x.magnitude
-    let yMagnitude = acceleration.y.magnitude
-    let zMagnitude = acceleration.z.magnitude
-
-    if zMagnitude > xMagnitude && zMagnitude > yMagnitude {
-      return nil
-    }
-
-    if xMagnitude > yMagnitude {
-      return acceleration.x > 0 ? .landscapeLeft : .landscapeRight
-    } else {
-      return acceleration.y > 0 ? .portraitUpsideDown : .portrait
-    }
-  }
-
-  /// Maps device orientation to the UIImage.Orientation that MLKit expects,
-  /// based on Google's official MLKit sample code.
-  private static func mlKitImageOrientation(
-    deviceOrientation: UIDeviceOrientation,
-    isMirrored: Bool
-  ) -> UIImage.Orientation {
-    switch deviceOrientation {
-    case .portrait:
-      return isMirrored ? .leftMirrored : .right
-    case .portraitUpsideDown:
-      return isMirrored ? .rightMirrored : .left
-    case .landscapeLeft:
-      return isMirrored ? .downMirrored : .up
-    case .landscapeRight:
-      return isMirrored ? .upMirrored : .down
-    default:
-      return isMirrored ? .leftMirrored : .right
-    }
   }
 
   func detectFaces(frame: any HybridFrameSpec) throws -> [any HybridDetectedFaceSpec] {
@@ -85,11 +27,6 @@ class HybridFaceDetector: HybridFaceDetectorSpec {
       image = try frame.toMLImage()
       coordinateScale = 1.0
     }
-
-    image.orientation = Self.mlKitImageOrientation(
-      deviceOrientation: deviceOrientation,
-      isMirrored: frame.isMirrored
-    )
 
     let faces = try faceDetector.results(in: image)
     return faces.map { HybridDetectedFace(face: $0, coordinateScale: coordinateScale) }
@@ -157,6 +94,8 @@ class HybridFaceDetector: HybridFaceDetectorSpec {
     else {
       return nil
     }
+
+    mlImage.orientation = frame.orientation.toUIImageOrientation(isMirrored: frame.isMirrored)
 
     return (mlImage, 1.0 / scale)
   }
