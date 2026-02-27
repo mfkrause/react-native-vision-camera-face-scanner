@@ -103,9 +103,9 @@ class HybridFaceScanner: HybridFaceScannerSpec {
 
 extension FaceScannerOptions {
   fileprivate static func toMLKitOptions(_ options: FaceScannerOptions)
-    -> MLKitFaceDetection.FaceScannerOptions
+    -> MLKitFaceDetection.FaceDetectorOptions
   {
-    let mlOptions = MLKitFaceDetection.FaceScannerOptions()
+    let mlOptions = MLKitFaceDetection.FaceDetectorOptions()
 
     switch options.performanceMode {
     case .fast:
